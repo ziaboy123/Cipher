@@ -4,6 +4,10 @@ A privacy-first, temporary real-time messaging platform. End-to-end encrypted. N
 
 Rooms exist only while occupied — create one, share the invite link, talk, leave. When the last person goes, the room is gone. Messages are encrypted in your browser and never stored, so there is nothing to leak afterwards.
 
+**Live at [daniyalzia.co.uk/cipher](https://daniyalzia.co.uk/cipher)**
+
+![An encrypted room with two people talking](docs/screenshots/room.jpg)
+
 ## Tech Stack
 
 - **Flask** + **Flask-SocketIO** (eventlet)
