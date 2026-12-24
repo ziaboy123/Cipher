@@ -7,4 +7,5 @@ Werkzeug==3.1.9
 # The socket caps in app/sockets/events.py hook into these, so pin what was tested
 python-socketio==5.17.0
 python-engineio==4.14.0
-dnspython>=2.9.2  # via eventlet; CVE-2026-114605, CVE-2026-128089 fixed here
+dnspython>=2.9.2; python_version >= "3.11"  # via eventlet; CVE-2026-114605, CVE-2026-128089 fixed here
+dnspython>=2.8.0; python_version < "3.11"  # the server's Python 3.10: 2.9 doesn't support it
