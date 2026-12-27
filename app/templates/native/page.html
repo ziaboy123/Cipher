@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block styles %}
+<link rel="stylesheet" href="{{ asset('css/components/native.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="native">
+  <header class="native-top">
+    <a class="native-wordmark" href="{{ url_for('native.about') }}">CIPHER</a>
+    <span class="native-top-note">for iPhone and Mac</span>
+  </header>
+
+  <main>{% block page %}{% endblock %}</main>
+
+  <footer class="native-foot">
+    <span>For ages 13 and over.</span>
+    <a href="{{ url_for('native.about') }}">Help</a>
+    <a href="{{ url_for('native.privacy') }}">Privacy</a>
+    <a href="{{ terms_url }}">Terms</a>
+    <a href="{{ reporting_url }}">Report a problem</a>
+  </footer>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "native/page.html" %}
+{# The text is docs/privacy.md in the app's own repo. Change both, and the date. #}
+{% block title %}Privacy: Cipher for iPhone and Mac{% endblock %}
+{% block head %}
+  <meta name="description" content="What Cipher's iPhone and Mac app keeps, what its server sees, and who else is involved.">
+{% endblock %}
+
+{% block page %}
+<h1>Privacy</h1>
+<p class="native-status">For the iPhone and Mac app. Last updated 27 December 2026. The website version of Cipher is covered by <a href="{{ privacy_url }}">the site's own privacy page</a>.</p>
+<p>Cipher is made and run by Daniyal Zia, an individual in the United Kingdom. For anything on this page, email <a href="mailto:mail@daniyalzia.co.uk">mail@daniyalzia.co.uk</a>.</p>
+<p><strong>The short version.</strong> There's no account. I don't have your name, your number, your contacts or your messages, and I couldn't read them if I wanted to. There are no ads, no trackers and no analytics.</p>
+
+<h2>What stays on your device</h2>
+<ul>
+  <li><strong>Your key and ID code.</strong> Made on your device. The key never leaves it.</li>
+  <li><strong>The people you've kept,</strong> the nicknames you've agreed, who you've blocked and your muted words. They're in an encrypted database that isn't included in iCloud or device backups. If you turn on "Say what notifications are about", the names are in a small file as well, for notifications to use. That isn't backed up either.</li>
+  <li><strong>Your on/off settings,</strong> such as Autocorrect. These can be in a device backup. They say nothing about who you talk to.</li>
+  <li><strong>Conversations</strong> are only held in memory while you're in a room. Cipher doesn't save them, for you or for anyone else in it. When you leave, what the others have read of yours is deleted from their devices too.</li>
+  <li><strong>A message somebody leaves for you</strong> waits in that encrypted database until you open the room, for a day at most.</li>
+</ul>
+<p>If you link a Mac, your iPhone sends it your list, your nicknames and who you've blocked. They go through my server, encrypted the same way as everything else.</p>
+
+<h2>What passes through my server</h2>
+<p>Cipher needs a server to carry messages between devices. It's in the United Kingdom, and it holds:</p>
+<ul>
+  <li><strong>Sealed envelopes</strong> waiting to be collected. I can't open them. Messages wait for a day at most, and everything else for 30 days at most. An envelope is deleted when it's collected.</li>
+  <li><strong>Mailboxes</strong>, which are random numbers that envelopes are addressed to. The server knows which day each one was last used, and deletes any that aren't used for 90 days. It isn't told who a mailbox belongs to.</li>
+  <li><strong>A notification token</strong>, if you allow notifications. It's the address Apple gives your device. It's stored encrypted, and used only to tell Apple that something is waiting.</li>
+  <li><strong>Reports</strong>, if someone sends one. See below.</li>
+</ul>
+<p>It doesn't log requests, and isn't told your IP address.</p>
+
+<h2>Who else is involved</h2>
+<ul>
+  <li><strong>Cloudflare</strong> carries the connection between your device and my server, and processes your IP address to do that. It can see that your device uses Cipher. It can't see who you talk to or what's said. <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a></li>
+  <li><strong>Apple</strong> delivers notifications, if you allow them. What Apple gets is always the same few words, with nothing about who or what it's about. If you've chosen to share analytics with app developers in your device's settings, Apple may also send me crash reports. They don't contain messages. <a href="https://www.apple.com/legal/privacy/">Apple's privacy policy</a></li>
+</ul>
+<p>Both are US companies, so this may be handled outside the UK. That's covered by the UK-US data bridge or by UK-approved contract terms.</p>
+
+<h2>If you report someone</h2>
+<p>A report holds the ID code and key of the person you're reporting, the mailbox numbers they gave you, the reason you chose, and one of their messages if you include it. It doesn't say who sent it. It's encrypted so that only I can open it, away from the server. I use it to decide whether to cut them off, and delete it when that's done, or after 90 days at the latest.</p>
+<p>If a report shows child sexual abuse, I have to pass it to the National Crime Agency.</p>
+
+<h2>The camera and Face ID</h2>
+<p>The camera is only used to read codes, and nothing it sees is saved. Face ID and Touch ID are handled by your device. Cipher is only told whether it was you.</p>
+
+<h2>Deleting everything</h2>
+<p><strong>You, then Erase Cipher</strong> deletes your key, your list and everything else on the device, and closes your mailboxes on the server. There's nothing left to ask me to delete.</p>
+<p>If you delete the app without doing that, whatever is still on the server runs out by itself within 90 days.</p>
+
+<h2>Why this is allowed</h2>
+<p>Carrying messages and sending notifications is what you ask Cipher to do (a contract with you). Handling reports, and Cloudflare's protection of the server, are legitimate interests: keeping people safe and the service running. Passing on child sexual abuse is a legal obligation.</p>
+
+<h2>Children</h2>
+<p>Cipher is for people aged 13 or over.</p>
+
+<h2>Your rights</h2>
+<p>Under UK data protection law you can ask to see personal data about you, have it corrected or deleted, limit or object to how it's used, or take it somewhere else. Email <a href="mailto:mail@daniyalzia.co.uk">mail@daniyalzia.co.uk</a> and you'll get a reply within a month. Because nothing on the server says who it belongs to, I usually can't tell which of it is yours, but I'll tell you what I can.</p>
+<p>To complain about how your data has been handled, email the same address with the subject "Data protection complaint". I'll acknowledge it within 30 days and tell you the outcome. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/">Information Commissioner's Office</a>.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, so does the date at the top.</p>
+{% endblock %}

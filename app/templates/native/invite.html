@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}A room on Cipher{% endblock %}
+{% block head %}
+  <meta name="robots" content="noindex">
+  <meta property="og:title" content="A room on Cipher">
+  <meta property="og:description" content="Open this link in the Cipher app, on an iPhone or a Mac.">
+  <meta property="og:image" content="{{ url_for('static', filename='img/app/preview.png', _external=True, _scheme='https') }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ asset('css/components/home.css') }}">
+<link rel="stylesheet" href="{{ asset('css/components/native.css') }}">
+{% endblock %}
+
+{% block body %}
+<div class="home-shell">
+  <main class="native-invite">
+    <div class="home-brand">
+      <span class="home-wordmark">CIPHER</span>
+      <div class="home-invited">channel invite received</div>
+    </div>
+
+    <h1>Someone's asked you into a room</h1>
+    <p>This link opens in the Cipher app, on an iPhone or a Mac. It works for 24 hours, or until the room is locked.</p>
+
+    <section>
+      <h2>If you have Cipher</h2>
+      <p>Copy the whole link, open Cipher and paste it where it says <b>paste invite link</b>.</p>
+    </section>
+
+    <section>
+      <h2>If you don't</h2>
+      {% if store_url %}
+      <p><a class="btn btn-primary btn-full native-get" href="{{ store_url }}">Get it on the App Store</a></p>
+      {% else %}
+      <p>It isn't on the App Store yet. The <a href="{{ url_for('home.index') }}">website</a> works in any browser: open a room there and send back your own link.</p>
+      {% endif %}
+    </section>
+
+    <p class="native-small">The part of the link after the # is the way into the room. Browsers don't send it to websites, and nothing on this page can read it.</p>
+  </main>
+
+  <footer class="home-footer">
+    <span class="home-footer-note">For ages 13 and over.</span>
+    <a href="{{ url_for('native.about') }}">About the app</a>
+    <span aria-hidden="true">·</span>
+    <a href="{{ url_for('native.privacy') }}">Privacy</a>
+    <span aria-hidden="true">·</span>
+    <a href="{{ terms_url }}">Terms</a>
+  </footer>
+</div>
+{% endblock %}

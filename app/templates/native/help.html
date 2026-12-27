@@ -1,0 +1,121 @@
+{% extends "native/page.html" %}
+{% set about = "A private messenger for iPhone and Mac. You talk in a room, and when you leave, the conversation goes with you." %}
+{% block title %}Cipher for iPhone and Mac{% endblock %}
+{% block head %}
+  <meta name="description" content="{{ about }}">
+  <meta property="og:title" content="Cipher for iPhone and Mac">
+  <meta property="og:description" content="{{ about }}">
+  <meta property="og:image" content="{{ url_for('static', filename='img/app/preview.png', _external=True, _scheme='https') }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  {% if not store_url %}<meta name="robots" content="noindex">{% endif %}
+{% endblock %}
+
+{% block page %}
+<h1>People can stay. Conversations&nbsp;don't.</h1>
+<p class="native-lead">{{ about }}</p>
+{% if store_url %}
+<p><a class="btn btn-primary native-get" href="{{ store_url }}">Get it on the App Store</a></p>
+{% else %}
+<p class="native-status">Not on the App Store yet</p>
+{% endif %}
+
+<div class="native-steps" tabindex="0" role="group" aria-label="How it works">
+  <figure>
+    <img src="{{ asset('img/app/open.webp') }}" width="640" height="1392" alt="A new room, with a QR code, a typed code and a button to send the link">
+    <figcaption><strong>Open a room.</strong> Send someone the link, or let them scan the code. Nobody can search for you.</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ asset('img/app/talk.webp') }}" width="640" height="1392" alt="Two people talking in a room">
+    <figcaption><strong>Talk.</strong> Only the people in the room can read it, and none of it is saved.</figcaption>
+  </figure>
+  <figure>
+    <img src="{{ asset('img/app/leave.webp') }}" width="640" height="1392" alt="The screen after a room: room closed, nothing was kept, and a question about keeping the other person">
+    <figcaption><strong>Leave.</strong> The conversation goes, from their screen too. The person stays in your list, if you both want that.</figcaption>
+  </figure>
+</div>
+
+{# The same list as "What Cipher can do" in the app (Screens/Guide.swift). #}
+<h2>What it can do</h2>
+
+<h3>On the front page</h3>
+<ul>
+  <li><strong>Open a room.</strong> Send someone the link, or show them the code. The link works for 24 hours, and a room holds up to 50 people.</li>
+  <li><strong>Go into someone else's.</strong> Paste their link, or scan the code on their screen.</li>
+  <li><strong>Go back to someone you've kept.</strong> Press them in your list. A green light means they're there now. If they're not, leave a message: it waits up to a day, and they read it once.</li>
+  <li><strong>Mute someone, or take them off your list.</strong> Hold their name, or right-click it on a Mac.</li>
+</ul>
+
+<h3>In a room</h3>
+<p>Press <b class="native-dots" aria-label="the menu">···</b> at the top, then their name.</p>
+<ul>
+  <li><strong>Keep someone.</strong> If they say yes too, you're in each other's list and can talk again. The messages still go.</li>
+  <li><strong>Suggest a nickname.</strong> Everyone goes by their ID code until they agree to be called something.</li>
+  <li><strong>Check that it's really them.</strong> If your safety codes match, there's nobody in between.</li>
+  <li><strong>Block or report someone.</strong> They aren't told. To report one message, hold it, or right-click it on a Mac.</li>
+</ul>
+
+<h3>In a room you opened</h3>
+<p>Press <b class="native-dots" aria-label="the menu">···</b> at the top.</p>
+<ul>
+  <li><strong>Lock it.</strong> Nobody new can come in, even with the link.</li>
+  <li><strong>Make a new link.</strong> The old one stops working.</li>
+  <li><strong>Ask people from your list.</strong> They get an invitation, so there's no link to send.</li>
+  <li><strong>Send someone out.</strong> What they've said goes too.</li>
+  <li><strong>Burn it.</strong> It ends for everyone in it, straight away.</li>
+</ul>
+
+<h3>Leaving</h3>
+<ul>
+  <li><strong>Leave.</strong> The conversation goes with you, and what they've read of yours goes from their screens too.</li>
+  <li><strong>Leave in a hurry.</strong> Put the iPhone face down, or press Esc twice on the Mac. You're out of every room at once, and everything you've said goes from their screens.</li>
+</ul>
+
+<h3>In your settings</h3>
+<p>Press your ID code at the bottom of the front page.</p>
+<ul>
+  <li><strong>App Lock.</strong> Cipher needs your face, finger or passcode to open.</li>
+  <li><strong>Get a new ID.</strong> You come off everyone's list and start again as somebody new.</li>
+  <li><strong>Muted words.</strong> Messages with any of them in stay hidden until you press them.</li>
+  <li><strong>Link a Mac.</strong> It shares your ID and your list.</li>
+  <li><strong>Erase Cipher.</strong> Deletes everything it has on that device.</li>
+</ul>
+
+<h2 id="questions">Questions and answers</h2>
+
+<h3>The link I was sent doesn't work.</h3>
+<p>It may have run out, or the room was locked or has closed. Ask for a new one. Links with <span class="native-code">/cipher/r/</span> in them are for the <a href="{{ url_for('home.index') }}">website</a>, which has rooms of its own.</p>
+
+<h3>Where did the conversation go?</h3>
+<p>It ended when you left. Cipher never saves one, so there's no history to look through and nothing to bring back.</p>
+
+<h3>What's an ID code?</h3>
+<p>Eight characters, like <span class="native-code">7K4F-92QX</span>, that people see instead of a name. Knowing yours doesn't let anyone reach you.</p>
+
+<h3>How do I use it on my Mac?</h3>
+<p>Choose <b>Use my iPhone's ID</b> on the Mac. On the iPhone, press your ID code, then <b>Devices</b>, then <b>Link a Mac</b>, and scan the code on the Mac's screen. Or give the Mac an ID of its own.</p>
+
+<h3>Someone is being abusive.</h3>
+<p>Press <b class="native-dots" aria-label="the menu">···</b> at the top of the room, then their name, then <b>Block</b> or <b>Report</b>. If they've already gone, press the line that says they left. A report is encrypted and doesn't say who sent it. People who break the <a href="{{ terms_url }}">terms</a> are cut off.</p>
+
+<h3>I've got a new phone, or lost the old one.</h3>
+<p>There's no account, so there's nothing to sign in to or move across. The new phone starts with a new ID.</p>
+
+<h3>How do I delete everything?</h3>
+<p>Press your ID code, then <b>Erase Cipher</b>. That deletes your key, your list and everything else on the device, and takes you off everyone's list.</p>
+
+<h3>What does it need?</h3>
+<p>An iPhone with iOS 26, or a Mac with Apple silicon and macOS 26.</p>
+
+<h2>What it can't do</h2>
+<ul>
+  <li><strong>Stop someone who means to keep it.</strong> Screenshots and recordings come out blank, but anyone can photograph a screen, or use a changed copy of the app.</li>
+  <li><strong>Protect a device that someone else controls.</strong> They see what you see.</li>
+  <li><strong>Hide that you use it.</strong> Your internet provider and Cloudflare can see your device connect, but not who you talk to or what's said.</li>
+  <li><strong>Promise perfection.</strong> The encryption library it's built on has been audited. Cipher itself hasn't been yet.</li>
+</ul>
+
+<h2>Contact</h2>
+<p>For anything else, email <a href="mailto:mail@daniyalzia.co.uk?subject=Cipher%20app">mail@daniyalzia.co.uk</a>. If you've found a security problem, please <a href="{{ terms_url }}#security">report it privately</a>.</p>
+{% endblock %}

@@ -126,6 +126,17 @@ assert res.status_code == 302 and res.headers["Location"].endswith("code=ABCD234
 assert "A" * 9 not in client.get("/cipher/?code=" + "A" * 4000).get_data(as_text=True)
 print("Room codes OK")
 
+# The iPhone and Mac app's pages. A room link carries the way in after its #, so nothing there may run
+for path in ("/cipher/app", "/cipher/app/privacy", "/cipher/i"):
+    res = client.get(path)
+    page, policy = res.get_data(as_text=True), res.headers["Content-Security-Policy"]
+    assert res.status_code == 200, path
+    assert policy.startswith("default-src 'none'") and "script-src" not in policy and "connect-src" not in policy, path
+    assert "<script" not in page and " style=" not in page, f"{path} has something the policy blocks"
+    assert "style-src 'self'" in policy and res.headers["Referrer-Policy"] == "no-referrer", path
+assert "script-src 'self'" in client.get("/cipher/").headers["Content-Security-Policy"]
+print("App pages OK")
+
 
 def post(c, path, **form):
     with c.session_transaction() as sess:

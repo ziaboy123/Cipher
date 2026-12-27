@@ -2,7 +2,7 @@ import hashlib
 from urllib.parse import quote
 from functools import cache
 from pathlib import Path
-from flask import Flask, url_for
+from flask import Flask, request, url_for
 from werkzeug.middleware.proxy_fix import ProxyFix
 from app.config import Config
 from app.extensions import socketio, limiter
@@ -21,6 +21,8 @@ CSP = "; ".join([
     "form-action 'self'",
     "frame-ancestors 'none'",
 ])
+# For pages that need no scripts (app/routes/native.py)
+CSP_NO_SCRIPTS = "; ".join(r for r in CSP.split("; ") if not r.startswith(("script-src", "connect-src")))
 
 
 # Reporting and the site-wide terms/privacy live on daniyalzia.co.uk (they cover
@@ -79,7 +81,7 @@ def create_app() -> Flask:
 
     @app.after_request
     def security_headers(response):
-        response.headers["Content-Security-Policy"] = CSP
+        response.headers["Content-Security-Policy"] = CSP_NO_SCRIPTS if request.blueprint == "native" else CSP
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "no-referrer"
@@ -90,9 +92,11 @@ def create_app() -> Flask:
         return response
 
     from app.routes.home import home_bp
+    from app.routes.native import native_bp
     from app.routes.room import room_bp
     app.register_blueprint(home_bp, url_prefix='/cipher')
     app.register_blueprint(room_bp, url_prefix='/cipher')
+    app.register_blueprint(native_bp, url_prefix='/cipher')
     # Outside /cipher on purpose: nginx never forwards it (see app/operator.py)
     from app.operator import operator_bp
     app.register_blueprint(operator_bp)

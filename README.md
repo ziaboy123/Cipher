@@ -91,6 +91,7 @@ Open [http://127.0.0.1:5000/cipher/](http://127.0.0.1:5000/cipher/). Set `PORT` 
 app/
 ├── routes/
 │   ├── home.py        # GET / — landing page, POST /create, POST /join
+│   ├── native.py      # GET /app, /app/privacy, /i — pages for the iPhone and Mac app (no scripts allowed on them)
 │   └── room.py        # GET /r/<code> — room view
 ├── sockets/
 │   └── events.py      # connect, disconnect, send_message, typing, lock, burn
@@ -100,6 +101,7 @@ app/
 │   │   ├── base.css             # Global resets, dot-grid background, animations
 │   │   └── components/
 │   │       ├── home.css         # Landing page styles
+│   │       ├── native.css       # The iPhone and Mac app's pages
 │   │       └── room.css         # Room shell, messages, input bar
 │   │   ├── fonts.css            # Self-hosted Inter + JetBrains Mono
 │   ├── fonts/                   # Variable woff2 files (SIL OFL 1.1)
@@ -111,6 +113,7 @@ app/
 ├── templates/
 │   ├── base.html      # HTML shell
 │   ├── home.html      # CIPHER wordmark, create/join forms
+│   ├── native/        # Help, privacy policy, and where a room link from the app lands
 │   └── room.html      # Room header, message list, input
 ├── operator.py        # Server-only endpoint for ending one room after a report
 ├── rooms.py           # In-memory room store (sealed names + key hash; no messages)
