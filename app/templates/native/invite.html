@@ -34,6 +34,7 @@
       <h2>If you don't</h2>
       {% if store_url %}
       <p><a class="btn btn-primary btn-full native-get" href="{{ store_url }}">Get it on the App Store</a></p>
+      <p>{% if mac_is_out %}No iPhone or Mac? Cipher's{% else %}No iPhone? The Mac version isn't out yet, but Cipher's{% endif %} <a href="{{ url_for('home.index') }}">website</a> works in any browser: open a room there and send back your own link.</p>
       {% else %}
       <p>It isn't on the App Store yet. The <a href="{{ url_for('home.index') }}">website</a> works in any browser: open a room there and send back your own link.</p>
       {% endif %}

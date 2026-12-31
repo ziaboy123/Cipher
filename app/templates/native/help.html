@@ -17,6 +17,9 @@
 <p class="native-lead">{{ about }}</p>
 {% if store_url %}
 <p><a class="btn btn-primary native-get" href="{{ store_url }}">Get it on the App Store</a></p>
+{% if not mac_is_out %}
+<p class="native-status">iPhone only for now. The Mac version is on its way.</p>
+{% endif %}
 {% else %}
 <p class="native-status">Not on the App Store yet</p>
 {% endif %}

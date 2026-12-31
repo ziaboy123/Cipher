@@ -77,6 +77,8 @@
 .native p.native-status, .native-small { font-size: var(--t-13); color: var(--c-secondary); }
 .native p.native-status { margin-top: var(--sp-4); }
 .native-get { font-size: var(--t-16); padding: 13px var(--sp-5); }
+/* The download button gets more room than a line of text. */
+.native p:has(> .native-get) { margin-top: var(--sp-6); }
 
 /* ── Pictures: a row that's wider than the text, or one to swipe on a phone ── */
 .native-steps {
@@ -142,4 +144,6 @@
 .native-invite section { padding: var(--sp-4) var(--sp-5) var(--sp-5); background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-lg); }
 .native-invite section + section { margin-top: calc(-1 * var(--sp-3)); }
 .native-invite section p { margin-top: var(--sp-2); }
+.native-invite section p:has(> .native-get) { margin-top: var(--sp-3); }
+.native-invite section p:has(> .native-get) + p { margin-top: var(--sp-4); }
 .native-invite + .home-footer .home-footer-note { color: var(--c-secondary); }
